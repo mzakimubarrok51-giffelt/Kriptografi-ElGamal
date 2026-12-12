@@ -36,7 +36,7 @@ def _photo(name: str, alt: str, caption: str) -> None:
 def _tab_overview() -> None:
     c_photo, c_text = st.columns([1, 2.6], gap="large")
     with c_photo:
-        _photo("taher_elgamal.jpg", "Foto Taher Elgamal", "Taher_Elgamal")
+        _photo("taher_elgamal.jpg", "Foto Taher Elgamal", "Taher Elgamal")
     with c_text:
         st.subheader("Sejarah singkat")
         st.write("Algoritma ElGamal dibuat oleh Taher Elgamal pada tahun 1985 dan pertama kali diterbitkan "

@@ -174,6 +174,26 @@ header[data-testid="stHeader"] span, header[data-testid="stHeader"] a { color: #
 /* ---- Diagram ---- */
 .diagram img { width: 100%; height: auto; border-radius: 12px; }
 
+/* ---- Warna aksen dikunci lewat CSS ----
+   Cadangan bila .streamlit/config.toml tidak terbaca (mis. folder tersembunyi tidak ikut ter-upload ke GitHub).
+   Tanpa ini, Streamlit memakai warna merah bawaannya. */
+[data-testid="stMainBlockContainer"] button[data-testid="stBaseButton-primary"],
+.block-container button[kind="primary"] { background-color: var(--ink); border-color: var(--ink); color: #fff; }
+[data-testid="stMainBlockContainer"] button[data-testid="stBaseButton-primary"]:hover,
+.block-container button[kind="primary"]:hover { background-color: #0B1370; border-color: #0B1370; color: #fff; }
+[data-testid="stMainBlockContainer"] button[data-testid="stBaseButton-primary"]:disabled,
+.block-container button[kind="primary"]:disabled { background-color: var(--ink); opacity: 0.45; }
+/* radio: lingkaran terpilih */
+label[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child { background-color: var(--ink) !important; border-color: var(--ink) !important; }
+/* tab aktif */
+[data-testid="stTab"][aria-selected="true"], [data-testid="stTab"][aria-selected="true"] p { color: var(--ink) !important; border-color: var(--ink) !important; }
+/* garis bawah tab aktif */
+[data-testid="stTab"] > div[data-rac] { background-color: var(--ink) !important; }
+/* slider: gradien isinya dibuat dinamis oleh Streamlit, jadi warnanya diputar dari merah ke biru */
+[data-testid="stSlider"] [role="group"] { filter: hue-rotate(250deg) brightness(0.75); }
+/* tautan di dalam teks */
+[data-testid="stMarkdownContainer"] a { color: var(--cipher); }
+
 /* ---- Fokus keyboard & layar kecil ---- */
 button:focus-visible, input:focus-visible, textarea:focus-visible, [role="radio"]:focus-visible, [role="tab"]:focus-visible {
   outline: 3px solid var(--cipher) !important; outline-offset: 2px;
